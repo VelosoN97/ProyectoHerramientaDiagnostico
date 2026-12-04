@@ -8,7 +8,8 @@ from PySide6.QtWidgets import(
     QTableWidget,
     QTableWidgetItem,
     QHeaderView,
-    QApplication
+    QApplication,
+    QScrollArea
 )
 
 from PySide6.QtCore import Qt
@@ -65,8 +66,24 @@ class DiagnosticsView(QWidget):
 
     def create_interface(self):
 
-        main_layout = QVBoxLayout(self)
+        #layout principal de la ventana
+        outer_layout = QVBoxLayout(self)
+        outer_layout.setContentsMargins(0, 0, 0, 0)
+
+        #area desplazable
+        scroll_area = QScrollArea()
+        scroll_area.setWidgetResizable(True)
+        scroll_area.setFrameShape(QFrame.NoFrame)
+
+        #contenedor del contenido
+        content_widget = QWidget()
+        main_layout = QVBoxLayout(content_widget)
+
+        main_layout.setContentsMargins(15, 15, 15, 15)
         main_layout.setSpacing(15)
+
+        scroll_area.setWidget(content_widget)
+        outer_layout.addWidget(scroll_area)
 
         #titulo
 
@@ -182,6 +199,10 @@ class DiagnosticsView(QWidget):
         self.process_table.setAlternatingRowColors(True)
         self.process_table.setMinimumHeight(250)
 
+        self.process_table.verticalHeader().setVisible(False)
+
+        self.process_table.verticalHeader().setDefaultSectionSize(32)
+
         main_layout.addWidget(self.process_table)
 
         #boton de diagnostico
@@ -229,6 +250,21 @@ class DiagnosticsView(QWidget):
         main_layout.addStretch()
 
         self.setStyleSheet("""
+
+            QWidget {
+                background-color: #1b2635;
+                color: white;
+            }
+
+            QScrollArea {
+                border: none;
+                background-color: #1b2635;
+            }
+
+            QScrollArea QWidget {
+                background-color: #1b2635;
+            }
+            
             QFrame#diagnosticCard {
                 background-color: #263445;
                 border: 1px solid #34495e;
