@@ -23,6 +23,7 @@ from PySide6.QtCore import Qt
 from ui.memory_view import MemoryView
 from ui.hardware_view import HardwareView
 from ui.monitoring_view import MonitoringView
+from ui.diagnostics_view import DiagnosticsView
 
 class DiagnosticCard(QFrame):
 
@@ -124,12 +125,16 @@ class Dashboard(QMainWindow):
 
         self.monitoring_page = MonitoringView()
 
+        # crear diagnostico
+        self.diagnostics_page = DiagnosticsView()
+
         # AGREGAR PANTALLAS
 
         self.pages.addWidget(self.dashboard_page)
         self.pages.addWidget(self.memory_page)
         self.pages.addWidget(self.hardware_page)
         self.pages.addWidget(self.monitoring_page)
+        self.pages.addWidget(self.diagnostics_page)
 
         # OPCIONES DEL MENU
 
@@ -351,6 +356,13 @@ class Dashboard(QMainWindow):
             self.pages.setCurrentWidget(
                 self.monitoring_page
             )
+
+        elif page_name == "Diagnostico":
+            self.pages.setCurrentWidget(
+                self.diagnostics_page
+            )
+
+            self.diagnostics_page.run_diagnosis()
 
         else:
 
