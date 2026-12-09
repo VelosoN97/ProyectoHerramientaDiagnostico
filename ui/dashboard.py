@@ -24,6 +24,7 @@ from ui.memory_view import MemoryView
 from ui.hardware_view import HardwareView
 from ui.monitoring_view import MonitoringView
 from ui.diagnostics_view import DiagnosticsView
+from ui.blue_screen_view import BlueScreenView
 
 class DiagnosticCard(QFrame):
 
@@ -128,6 +129,9 @@ class Dashboard(QMainWindow):
         # crear diagnostico
         self.diagnostics_page = DiagnosticsView()
 
+        #crear blue screen
+        self.blue_screen_page = BlueScreenView()
+
         # AGREGAR PANTALLAS
 
         self.pages.addWidget(self.dashboard_page)
@@ -135,6 +139,7 @@ class Dashboard(QMainWindow):
         self.pages.addWidget(self.hardware_page)
         self.pages.addWidget(self.monitoring_page)
         self.pages.addWidget(self.diagnostics_page)
+        self.pages.addWidget(self.blue_screen_page)
 
         # OPCIONES DEL MENU
 
@@ -363,6 +368,13 @@ class Dashboard(QMainWindow):
             )
 
             self.diagnostics_page.run_diagnosis()
+
+        elif page_name == "Blue Screen":
+            self.pages.setCurrentWidget(
+                self.blue_screen_page
+            )
+
+            self.blue_screen_page.run_analysis()
 
         else:
 
